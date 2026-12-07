@@ -1,0 +1,17 @@
+{
+  "_readme": "Regular soldiers get random colors (mode 1). The player and all heroes (lords, companions) use the colors of their clan shield (mode 2). See CONFIG.md.",
+  "log": false,
+  "generateTemplate": false,
+  "defaultConfig": {
+    "mode": 1,
+    "BearRulerColors": "false"
+  },
+  "units": {
+    "Player": {
+      "mode": 2
+    },
+    "Hero": {
+      "mode": 2
+    }
+  }
+}

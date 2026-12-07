@@ -130,8 +130,9 @@ namespace PocColor
             }
             catch (FileNotFoundException e)
             {
-                Log.write("config file not found: " + e.Message);
-                return;
+                // No config.json: keep going with an empty config (defaults) instead of stopping half-initialized
+                Log.write("config file not found, using an empty config: " + e.Message);
+                PocColorMod.config = new PocColorModConfig();
             }
             catch (Exception e2)
             {
@@ -941,7 +942,83 @@ namespace PocColor
                 bool generateTemplate = PocColorMod.config.generateTemplate;
                 if (generateTemplate)
                 {
-                    // ... código de generación de template (sin cambios) ...
+                    // Restored from the original PocColor 1.1.7 (purpulez), plus troops grouped by culture
+                    try
+                    {
+                        Log.write("Building json template ...");
+                        PocColorModConfig template = new PocColorModConfig();
+                        template.kingdoms = new Map<string, PocColorModConfigKingdom>();
+                        template.clans = new Map<string, PocColorModConfigClan>();
+
+                        foreach (Kingdom kingdom in Campaign.Current.Kingdoms)
+                        {
+                            PocColorModConfigKingdom kingdomEntry = new PocColorModConfigKingdom();
+                            kingdomEntry.clans = new Map<string, PocColorModConfigClan>();
+                            kingdomEntry.mode = 2;
+                            kingdomEntry.color = new string[] { "color1", "color2" };
+                            kingdomEntry.color2 = new string[] { "color1", "color2" };
+                            kingdomEntry.banner = "dummy banner";
+                            kingdomEntry.banners = new string[] { "banner1", "banner2", "banner3" };
+                            kingdomEntry.FollowKingdomColors = "false";
+                            kingdomEntry.kingdomBanner = "the.super.kingdom.banner";
+                            kingdomEntry.primaryColor = "88";
+                            kingdomEntry.secondaryColor = "40";
+                            kingdomEntry.shields = new string[] { "shield1", "shield2", "shield3" };
+                            foreach (Clan clan in kingdom.Clans)
+                            {
+                                kingdomEntry.clans.TryAdd(clan.Name.ToString(), CreateTemplateClan(clan));
+                            }
+                            template.kingdoms.TryAdd(kingdom.Name.ToString(), kingdomEntry);
+                        }
+
+                        foreach (Clan clan in Campaign.Current.Clans)
+                        {
+                            if (clan.Kingdom != null)
+                                continue;
+                            template.clans.TryAdd(clan.Name.ToString(), CreateTemplateClan(clan));
+                        }
+
+                        // Troops grouped by culture, ready to be given banners/shields per culture
+                        Map<string, System.Collections.Generic.List<string>> troopsByCulture = new Map<string, System.Collections.Generic.List<string>>();
+                        foreach (CharacterObject character in CharacterObject.All)
+                        {
+                            if (character.IsHero || character.IsTemplate || character.Culture == null)
+                                continue;
+                            string cultureName = character.Culture.Name.ToString();
+                            if (troopsByCulture[cultureName] == null)
+                                troopsByCulture[cultureName] = new System.Collections.Generic.List<string>();
+                            string troopName = character.Name.ToString();
+                            if (!troopsByCulture[cultureName].Contains(troopName))
+                                troopsByCulture[cultureName].Add(troopName);
+                        }
+                        System.Collections.Generic.List<PocColorModGroupEntry> groups = new System.Collections.Generic.List<PocColorModGroupEntry>();
+                        foreach (string cultureName in troopsByCulture.Keys)
+                        {
+                            PocColorModGroupEntry group = new PocColorModGroupEntry();
+                            group.name = cultureName;
+                            group.mode = 2;
+                            group.shields = new string[] { "shield1", "shield2", "shield3" };
+                            group.units = troopsByCulture[cultureName].ToArray();
+                            groups.Add(group);
+                            Log.write($"> template group [{cultureName}]: {group.units.Length} troops");
+                        }
+                        template.groups = groups.ToArray();
+
+                        JsonSerializer jsonSerializer = new JsonSerializer
+                        {
+                            NullValueHandling = NullValueHandling.Ignore,
+                            Formatting = Formatting.Indented
+                        };
+                        using (StreamWriter textWriter = new StreamWriter("..\\..\\modules\\PocColor\\config.json.full.template"))
+                        {
+                            jsonSerializer.Serialize(textWriter, template);
+                        }
+                        Log.write("Building json template - Done");
+                    }
+                    catch (Exception templateEx)
+                    {
+                        Log.write("Building json template - ERROR: " + templateEx.Message);
+                    }
                 }
 
                 // Check player banner AFTER all processing
@@ -1510,6 +1587,35 @@ namespace PocColor
                 Log.write(">>> ========================================");
             }
         }
+        // Template entry for a clan and its heroes (from the original PocColor 1.1.7)
+        private static PocColorModConfigClan CreateTemplateClan(Clan clan)
+        {
+            PocColorModConfigClan clanEntry = new PocColorModConfigClan();
+            clanEntry.mode = 2;
+            clanEntry.color = new string[] { "color1", "color2" };
+            clanEntry.color2 = new string[] { "color1", "color2" };
+            clanEntry.units = new Map<string, PocColorModConfigUnit>();
+            clanEntry.banner = "dummy banner";
+            clanEntry.banners = new string[] { "banner1", "banner2", "banner3" };
+            clanEntry.FollowKingdomColors = "false";
+            clanEntry.clanBanner = "the.super.kingdom.banner";
+            clanEntry.primaryColor = "83";
+            clanEntry.secondaryColor = "40";
+            clanEntry.shields = new string[] { "shield1", "shield2", "shield3" };
+            foreach (Hero hero in clan.Heroes)
+            {
+                PocColorModConfigUnit heroEntry = new PocColorModConfigUnit();
+                heroEntry.mode = 3;
+                heroEntry.color = new string[] { "color1", "color2" };
+                heroEntry.color2 = new string[] { "color1", "color2" };
+                heroEntry.banner = "dummy banner";
+                heroEntry.banners = new string[] { "banner1", "banner2", "banner3" };
+                heroEntry.shields = new string[] { "shield1", "shield2", "shield3" };
+                clanEntry.units.TryAdd(hero.Name.ToString(), heroEntry);
+            }
+            return clanEntry;
+        }
+
         private void SavePlayerBannerToConfig()
         {
             SavePlayerBannerToSaveGameFile();

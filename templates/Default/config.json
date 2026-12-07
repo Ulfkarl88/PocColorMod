@@ -1,0 +1,32 @@
+{
+  "_readme": "PocColor default config (original by purpulez). Troops use the colors of their shield banner (mode 2); bandits and looters get random colors (mode 1). See CONFIG.md for all options.",
+  "log": false,
+  "generateTemplate": false,
+  "defaultConfig": {
+    "mode": 2
+  },
+  "kingdoms": {
+    "Sturgia": {
+      "mode": 2
+    },
+    "Vlandia": {
+      "mode": 2
+    }
+  },
+  "clans": {
+    "PlayerClan": {
+      "mode": 2,
+      "FollowKingdomColors": "false"
+    },
+    "Sea Raiders": { "mode": 1 },
+    "Mountain Bandits": { "mode": 1 },
+    "Forest Bandits": { "mode": 1 },
+    "Desert Bandits": { "mode": 1 },
+    "Steppe Bandits": { "mode": 1 }
+  },
+  "units": {
+    "Looter": {
+      "mode": 1
+    }
+  }
+}

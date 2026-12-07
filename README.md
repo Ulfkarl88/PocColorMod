@@ -9,6 +9,10 @@ A Mount & Blade II: Bannerlord mod that changes the clothing colors, banners and
 
 Download the updated mod on Nexus: https://www.nexusmods.com/mountandblade2bannerlord/mods/9778
 
+## Configuration
+
+See [CONFIG.md](CONFIG.md) for every option, and the [`templates`](templates) folder for ready-made configs.
+
 Part of this source was recovered by decompiling the original DLL, so some files still have decompiler comments (`// Token: 0x...`).
 
 ## Building

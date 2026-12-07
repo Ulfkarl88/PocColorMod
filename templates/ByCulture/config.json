@@ -1,0 +1,58 @@
+{
+  "_readme": "Regular soldiers carry a shield of their culture (vanilla kingdom banners) and take its colors (mode 2). Heroes keep their clan. Culture keys are the in-game culture names; replace the banner codes with your own. See CONFIG.md.",
+  "log": false,
+  "generateTemplate": false,
+  "defaultConfig": {
+    "mode": 2,
+    "BearRulerShield": "false",
+    "BearRulerColors": "false"
+  },
+  "clans": {
+    "Sea Raiders": { "mode": 1 },
+    "Mountain Bandits": { "mode": 1 },
+    "Forest Bandits": { "mode": 1 },
+    "Desert Bandits": { "mode": 1 },
+    "Steppe Bandits": { "mode": 1 }
+  },
+  "units": {
+    "Looter": {
+      "mode": 1
+    },
+    "Trooper": {
+      "cultures": {
+        "Empire": {
+          "mode": 2,
+          "shields": [
+            "11.4.4.4345.4345.764.764.1.0.0.163.5.5.512.512.764.764.1.0.0",
+            "11.8.8.4345.4345.764.764.1.0.0.164.9.9.512.512.764.764.1.0.0",
+            "11.6.6.4345.4345.764.764.1.0.0.162.7.7.512.512.764.764.1.0.0"
+          ]
+        },
+        "Sturgia": {
+          "mode": 2,
+          "shields": [ "11.12.12.4345.4345.764.764.1.0.0.462.13.13.512.512.764.764.1.0.0" ]
+        },
+        "Aserai": {
+          "mode": 2,
+          "shields": [ "11.0.0.4345.4345.764.764.1.0.0.463.1.1.466.466.764.764.1.0.0" ]
+        },
+        "Vlandia": {
+          "mode": 2,
+          "shields": [ "11.14.14.1536.1536.764.764.1.0.0.160.15.15.497.497.764.764.1.0.0" ]
+        },
+        "Battania": {
+          "mode": 2,
+          "shields": [ "11.2.2.6296.6296.764.764.1.0.0.460.3.3.457.457.764.764.1.0.0" ]
+        },
+        "Khuzait": {
+          "mode": 2,
+          "shields": [ "11.10.10.1536.1536.764.764.1.0.0.461.11.11.497.497.764.764.1.0.0" ]
+        },
+        "Nord": {
+          "mode": 2,
+          "shields": [ "11.218.218.4345.4345.764.764.1.0.0.175.219.219.512.512.764.764.1.0.0" ]
+        }
+      }
+    }
+  }
+}

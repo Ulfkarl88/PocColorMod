@@ -10,6 +10,9 @@ namespace PocColor.Config
         // (set) Token: 0x0600005A RID: 90 RVA: 0x00006170 File Offset: 0x00004370
         public string[] units { get; set; }
 
+        // Informational label only (e.g. the culture name in generated templates)
+        public string name { get; set; }
+
         // Token: 0x0600005B RID: 91 RVA: 0x0000617C File Offset: 0x0000437C
         public PocColorModConfigUnit toUnit()
         {
