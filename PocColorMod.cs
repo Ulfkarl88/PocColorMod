@@ -195,6 +195,8 @@ namespace PocColor
                 return;
             }
 
+            BuildNobleTroopNames();
+
             try
             {
                 for (int i = 0; i < Campaign.Current.Kingdoms.Count; i++)
@@ -1587,6 +1589,39 @@ namespace PocColor
                 Log.write(">>> ========================================");
             }
         }
+        // Noble tree = every troop reachable from a culture's EliteBasicTroop through UpgradeTargets
+        // (same rule as Universal Auto Equipment). Stored by display name, like the rest of the config.
+        private static void BuildNobleTroopNames()
+        {
+            var names = new System.Collections.Generic.HashSet<string>();
+            try
+            {
+                var visited = new System.Collections.Generic.HashSet<string>();
+                var queue = new System.Collections.Generic.Queue<CharacterObject>();
+                foreach (CharacterObject character in CharacterObject.All)
+                {
+                    CharacterObject elite = character.Culture?.EliteBasicTroop;
+                    if (elite != null)
+                        queue.Enqueue(elite);
+                }
+                while (queue.Count > 0)
+                {
+                    CharacterObject c = queue.Dequeue();
+                    if (c == null || !visited.Add(c.StringId))
+                        continue;
+                    names.Add(c.Name.ToString());
+                    foreach (CharacterObject next in c.UpgradeTargets)
+                        queue.Enqueue(next);
+                }
+                Log.write($"==> Noble troops found: {names.Count}");
+            }
+            catch (Exception ex)
+            {
+                Log.write("==> BuildNobleTroopNames ERROR: " + ex.Message);
+            }
+            PocColorModConfig.NobleTroopNames = names;
+        }
+
         // Template entry for a clan and its heroes (from the original PocColor 1.1.7)
         private static PocColorModConfigClan CreateTemplateClan(Clan clan)
         {

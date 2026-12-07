@@ -7,6 +7,9 @@ namespace PocColor.Config
     // Token: 0x02000010 RID: 16
     public class PocColorModConfig : UnitsContainerSection
     {
+        // Names of the troops in each culture's noble (elite) tree, filled when a campaign starts. Not part of config.json.
+        public static HashSet<string> NobleTroopNames = new HashSet<string>();
+
         // Token: 0x1700002C RID: 44
         // (get) Token: 0x0600007D RID: 125 RVA: 0x00006511 File Offset: 0x00004711
         // (set) Token: 0x0600007E RID: 126 RVA: 0x00006519 File Offset: 0x00004719
@@ -1103,7 +1106,9 @@ namespace PocColor.Config
                                     else
                                     {
                                         Map<string, PocColorModConfigUnit> units6 = section.units;
-                                        pocColorModConfigUnit6 = ((units6 != null) ? units6["Trooper"] : null);
+                                        // Noble (elite) tree troops use "Noble" if present, otherwise "Trooper"
+                                        pocColorModConfigUnit6 = (units6 != null && unit != null && NobleTroopNames.Contains(unit)) ? units6["Noble"] : null;
+                                        pocColorModConfigUnit6 = pocColorModConfigUnit6 ?? ((units6 != null) ? units6["Trooper"] : null);
                                     }
                                     unitConfig = pocColorModConfigUnit6;
                                 }

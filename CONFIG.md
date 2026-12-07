@@ -27,9 +27,21 @@ Special names:
 | `units` | `King` | Kingdom rulers |
 | `units` | `Leader` | Clan leaders |
 | `units` | `Hero` | Any other hero (lords, companions) |
-| `units` | `Trooper` | Any regular soldier |
+| `units` | `Noble` | Regular soldiers of a culture's noble (elite) troop tree, such as knights and cataphracts. If there is no `Noble` entry they use `Trooper` |
+| `units` | `Trooper` | Any other regular soldier |
 
-A unit's own name always wins. Otherwise the first special key that matches is used, in this order: `Player`, `King`, `Leader`, `Hero`, `Trooper`.
+A unit's own name always wins, even over tier and type rules. Otherwise the first special key that matches is used, in this order: `Player`, `King`, `Leader`, `Hero`, `Noble`, `Trooper`.
+
+To configure troops by tier, type or culture instead of by name, use `tiers`, `types` and `cultures` inside `Trooper` and `Noble` (see below). For example, plain shields for levies and the lord's shield for the noble tree:
+
+```json
+"units": {
+  "Trooper": { "tiers": { "1": { "combatShields": ["..."] }, "2": { "combatShields": ["..."] } } },
+  "Noble": { "combatShields": [] }
+}
+```
+
+An empty list (`[]`) removes any pool set higher up, so the soldier keeps the shield of their lord.
 
 ## Structure
 
