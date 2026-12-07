@@ -3005,18 +3005,27 @@ namespace PocColor
         {
             public static bool playerBannerChanged = false;
 
+            // COMPAT Serve As Soldier: the nameplate caches the banner; refresh when the nameplate or the party banner object changes
+            private static PartyPlayerNameplateVM lastNameplate = null;
+            private static Banner lastBanner = null;
+
             public static void Prefix(PartyNameplatesVM __instance)
             {
-                if (!playerBannerChanged)
-                    return;
-
                 try
                 {
-                    if (__instance.PlayerNameplate != null)
+                    var nameplate = __instance.PlayerNameplate;
+                    if (nameplate == null)
+                        return;
+
+                    Banner banner = MobileParty.MainParty?.Banner;
+
+                    if (playerBannerChanged || nameplate != lastNameplate || banner != lastBanner)
                     {
                         playerBannerChanged = false;
-                        __instance.PlayerNameplate.RefreshDynamicProperties(true);
-                        Log.write(">>> Player nameplate banner refreshed after banner edit");
+                        lastNameplate = nameplate;
+                        lastBanner = banner;
+                        nameplate.RefreshDynamicProperties(true);
+                        Log.write(">>> Player nameplate banner refreshed");
                     }
                 }
                 catch (Exception e)
