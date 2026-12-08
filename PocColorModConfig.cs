@@ -884,48 +884,6 @@ namespace PocColor.Config
             return new ValueTuple<int, string[], string[], string[], string[]>(mode, color, color2, banners, shields);
         }
 
-        // Token: 0x06000093 RID: 147 RVA: 0x00008950 File Offset: 0x00006B50
-        public Map<string, string[]>[] GetVars(string kingdom, string clan, string unit, bool isPlayerKingdom, bool isPlayerClan, bool isPlayer, bool isKing, bool isLeader, bool isHero, bool isMounted, bool isRanged, int tier, string culture)
-        {
-            PocColorModConfigKingdom kConfig = null;
-            PocColorModConfigClan kcConfig = null;
-            PocColorModConfigUnit kuConfig = null;
-            PocColorModConfigUnit kcuConfig = null;
-            PocColorModConfigClan cConfig = null;
-            PocColorModConfigUnit cuConfig = null;
-            PocColorModConfigUnit uConfig = null;
-            ValueTuple<PocColorModConfigKingdom, PocColorModConfigClan, PocColorModConfigUnit, PocColorModConfigUnit, PocColorModConfigClan, PocColorModConfigUnit, PocColorModConfigUnit> configScopes = this.getConfigScopes(kConfig, kcConfig, kuConfig, kcuConfig, cConfig, cuConfig, uConfig, kingdom, clan, unit, isPlayerKingdom, isPlayerClan, isPlayer, isKing, isLeader, isHero, isMounted, isRanged, tier, culture);
-            kConfig = configScopes.Item1;
-            kcConfig = configScopes.Item2;
-            kuConfig = configScopes.Item3;
-            kcuConfig = configScopes.Item4;
-            cConfig = configScopes.Item5;
-            cuConfig = configScopes.Item6;
-            uConfig = configScopes.Item7;
-            PocColorModConfigColorEntry defaultConfig = this.defaultConfig;
-            Map<string, string[]>[] vars = ((defaultConfig != null) ? defaultConfig.vars : null) ?? null;
-            vars = (((kConfig != null) ? kConfig.vars : null) ?? vars);
-            vars = (((cConfig != null) ? cConfig.vars : null) ?? vars);
-            vars = (((kcConfig != null) ? kcConfig.vars : null) ?? vars);
-            vars = (((uConfig != null) ? uConfig.vars : null) ?? vars);
-            vars = (((kuConfig != null) ? kuConfig.vars : null) ?? vars);
-            vars = (((cuConfig != null) ? cuConfig.vars : null) ?? vars);
-            return ((kcuConfig != null) ? kcuConfig.vars : null) ?? vars;
-        }
-
-        // Token: 0x06000094 RID: 148 RVA: 0x00008A7C File Offset: 0x00006C7C
-        public string[] GetVarList(Map<string, string[]>[] vars)
-        {
-            HashSet<string> varList = new HashSet<string>();
-            foreach (Map<string, string[]> group in vars)
-            {
-                varList.UnionWith(group.Keys);
-            }
-            string[] stringArray = new string[varList.Count];
-            varList.CopyTo(stringArray);
-            return stringArray;
-        }
-
         // Token: 0x06000095 RID: 149 RVA: 0x00008AD4 File Offset: 0x00006CD4
         public Map<string, string> GetVarsValues(Map<string, string[]>[] vars)
         {

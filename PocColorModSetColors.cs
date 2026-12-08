@@ -52,9 +52,6 @@ namespace PocColor
         public const int OVERRIDE = 3;
         public const int COLOR_COUNT = 158;
 
-        public static string DUMMY_BANNER1 = "30.82.88.3734.3734.768.768.1.0.0.522.40.40.924.924.762.775.0.0.0";
-        public static string DUMMY_BANNER2 = "30.116.83.3734.3734.768.768.1.0.0.514.40.40.924.924.762.775.0.0.0";
-        public static string DUMMY_BANNER3 = "4.82.88.1638.1638.768.768.1.0.0.517.116.40.924.924.762.775.0.0.0";
         #endregion
 
         #region Static Fields
@@ -597,57 +594,6 @@ namespace PocColor
         #endregion
 
         #region Banner and Icon Helpers
-        public static (string, string) getBannerFromConfig(
-     string clan,
-     string bannerStr,
-     string unitName,
-     bool isHero,
-     bool isMounted,
-     bool isRanged,
-     int tier,
-     string culture)
-        {
-            string newBanner = null;
-            string newShield = null;
-
-            try
-            {
-                var (resolvedClan, kingdom, isPlayerClan, isPlayerKingdom) =
-                    ResolveClanKingdomInfo(clan, bannerStr, unitName);
-
-                // ✅ NUEVO: Check si hay config
-                bool hasConfig = PocColorMod.config.HasAnyConfigFor(
-                    kingdom, resolvedClan, unitName, isPlayerKingdom, isPlayerClan);
-
-                if (!hasConfig)
-                {
-                    if (PocColorMod.doLog)
-                        Log.write($"==> getBannerFromConfig: No config for [{resolvedClan}] - using vanilla");
-
-                    return (null, null);
-                }
-
-                var config = PocColorMod.config.GetConfig(kingdom, resolvedClan, unitName,
-                    isPlayerKingdom, isPlayerClan, unitName == Hero.MainHero?.Name?.ToString(),
-                    false, false, isHero, isMounted, isRanged, tier, culture);
-
-                string[] banners = config.Item4;
-                string[] shields = config.Item5;
-
-                if (banners != null && banners.Length > 0)
-                    newBanner = getRandomBannerFromBanners(banners);
-
-                if (shields != null && shields.Length > 0)
-                    newShield = getRandomBannerFromBanners(shields);
-            }
-            catch (Exception e)
-            {
-                Log.write($"Error in getBannerFromConfig: {e.Message}");
-            }
-
-            return (newBanner, newShield);
-        }
-
         public static string getIconFromConfig(
     string clan,
     Banner banner,
@@ -720,26 +666,6 @@ namespace PocColor
             catch (Exception e)
             {
                 Log.write($"Error updating banner cache: {e.Message}");
-            }
-        }
-
-        public static void updateCache(string bannerStr, string unitName)
-        {
-            try
-            {
-                bool isPlayer = unitName == Hero.MainHero?.Name?.ToString();
-                string clan = PocColorMod.bannerClanCache[bannerStr] ?? "";
-                string playerClanName = Clan.PlayerClan?.Name?.ToString();
-                string playerKingdomName = Clan.PlayerClan?.Kingdom?.Name?.ToString();
-
-                if (isPlayer && clan != playerClanName && playerClanName != null)
-                {
-                    UpdateBannerCache(bannerStr, playerClanName, playerKingdomName);
-                }
-            }
-            catch (Exception e)
-            {
-                Log.write($"Error in updateCache: {e.Message}");
             }
         }
         #endregion

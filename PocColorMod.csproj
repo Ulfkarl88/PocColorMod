@@ -123,12 +123,10 @@
   <ItemGroup>
     <Compile Include="CharInfo.cs" />
     <Compile Include="ColorData.cs" />
-    <Compile Include="ColorHelper.cs" />
     <Compile Include="ConfigSection.cs" />
     <Compile Include="ConfigSectionCulture.cs" />
     <Compile Include="ConfigSectionTier.cs" />
     <Compile Include="ConfigSectionUnit.cs" />
-    <Compile Include="Imageidentifiervmhelper.cs" />
     <Compile Include="Integer.cs" />
     <Compile Include="Log.cs" />
     <Compile Include="Map.cs" />
