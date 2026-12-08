@@ -167,24 +167,7 @@ namespace PocColor
             Map<string, string> bannerKingdomCacheTmp = new Map<string, string>();
             Map<string, string> bannerClanCacheTmp = new Map<string, string>();
 
-            try
-            {
-                PocColorMod.config = new PocColorModConfig();
-                Log.write("--- POC COLOR MOD ---");
-                Log.write("read config file");
-                PocColorMod.config = JsonConvert.DeserializeObject<PocColorModConfig>(File.ReadAllText("..\\..\\modules\\PocColor\\config.json"));
-                PocColorMod.config.parseGroups();
-            }
-            catch (FileNotFoundException e)
-            {
-                Log.write("config file not found: " + e.Message);
-            }
-            catch (Exception e2)
-            {
-                Log.write("Could not parse the config file :(");
-                Log.write(" =====>" + e2.Message);
-            }
-
+            // config.json was already read at the top of this method (reading it twice only slowed loading)
             PocColorMod.doLog = PocColorMod.config.log;
             Log.write("Build Cache -- start");
 
