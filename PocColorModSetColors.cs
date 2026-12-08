@@ -249,7 +249,7 @@ namespace PocColor
                                     }
                                 }
 
-                                Log.write($">>> PLAYER banner OK: [{testSerialize}]");
+                                if (PocColorMod.doLog) Log.write($">>> PLAYER banner OK: [{testSerialize}]");
                             }
                             else
                             {
@@ -734,7 +734,7 @@ namespace PocColor
                         savedColorData = new ColorData(battleConfig.Item1, battleConfig.Item2,
                             battleConfig.Item3, battleConfig.Item4, battleConfig.Item5);
 
-                        Log.write($">>> BATTLE: [{charName}] colors saved: c1={battleConfig.Item2}, c2={battleConfig.Item3}");
+                        if (PocColorMod.doLog) Log.write($">>> BATTLE: [{charName}] colors saved: c1={battleConfig.Item2}, c2={battleConfig.Item3}");
 
                         if (battleConfig.Item2.HasValue && battleConfig.Item3.HasValue)
                         {
@@ -755,7 +755,7 @@ namespace PocColor
                                 __instance.AgentData.ClothingColor1(clanColor1);
                                 __instance.AgentData.ClothingColor2(clanColor2);
                                 savedColorData = new ColorData(SHIELD_LINKED, clanColor1, clanColor2, null, null);
-                                Log.write($">>> VASSAL FIX: Player hero [{charName}] forced clan colors: c1={clanColor1}, c2={clanColor2}");
+                                if (PocColorMod.doLog) Log.write($">>> VASSAL FIX: Player hero [{charName}] forced clan colors: c1={clanColor1}, c2={clanColor2}");
                             }
                         }
 
@@ -1597,7 +1597,7 @@ namespace PocColor
                                 savedColorData = new ColorData(config.Item1, config.Item2, config.Item3,
                                                               config.Item4, config.Item5);
 
-                                Log.write($">>> FALLBACK CALCULATED: [{charName}] c1={config.Item2}, c2={config.Item3}");
+                                if (PocColorMod.doLog) Log.write($">>> FALLBACK CALCULATED: [{charName}] c1={config.Item2}, c2={config.Item3}");
                             }
                             else
                             {
@@ -1607,7 +1607,7 @@ namespace PocColor
 
                                 savedColorData = new ColorData(DEFAULT_MODE, color1, color2, null, null);
 
-                                Log.write($">>> CIVILIAN RANDOM: [{charName}] c1={color1}, c2={color2}");
+                                if (PocColorMod.doLog) Log.write($">>> CIVILIAN RANDOM: [{charName}] c1={color1}, c2={color2}");
                             }
                         }
                         else
@@ -1618,14 +1618,14 @@ namespace PocColor
 
                             savedColorData = new ColorData(DEFAULT_MODE, randomColor1, randomColor2, null, null);
 
-                            Log.write($">>> CIVILIAN RANDOM: [{charName}] c1={randomColor1}, c2={randomColor2}");
+                            if (PocColorMod.doLog) Log.write($">>> CIVILIAN RANDOM: [{charName}] c1={randomColor1}, c2={randomColor2}");
                         }
                     }
 
                     // CRITICAL FIX: Apply colors IMMEDIATELY if we have savedColorData
                     if (savedColorData != null && savedColorData.c1.HasValue && savedColorData.c2.HasValue)
                     {
-                        Log.write($">>> PRE-EQUIPMENT: Applying saved colors c1={savedColorData.c1.Value}, c2={savedColorData.c2.Value} to [{__instance.Name}]");
+                        if (PocColorMod.doLog) Log.write($">>> PRE-EQUIPMENT: Applying saved colors c1={savedColorData.c1.Value}, c2={savedColorData.c2.Value} to [{__instance.Name}]");
                         __instance.SetClothingColor1(savedColorData.c1.Value);
                         __instance.SetClothingColor2(savedColorData.c2.Value);
                     }
@@ -1703,11 +1703,11 @@ namespace PocColor
 
                             if (c1.HasValue && c2.HasValue)
                             {
-                                Log.write($">>> EQUIPMENT FINAL: Setting colors on agent [{__instance.Name}]: c1={c1.Value}, c2={c2.Value}");
+                                if (PocColorMod.doLog) Log.write($">>> EQUIPMENT FINAL: Setting colors on agent [{__instance.Name}]: c1={c1.Value}, c2={c2.Value}");
                                 __instance.SetClothingColor1(c1.Value);
                                 __instance.SetClothingColor2(c2.Value);
 
-                                Log.write($">>> EQUIPMENT VERIFY: Agent colors after set: c1={__instance.ClothingColor1}, c2={__instance.ClothingColor2}");
+                                if (PocColorMod.doLog) Log.write($">>> EQUIPMENT VERIFY: Agent colors after set: c1={__instance.ClothingColor1}, c2={__instance.ClothingColor2}");
                             }
                             else
                             {
@@ -1898,7 +1898,7 @@ namespace PocColor
                         teamColor1 = savedColorData.c1.Value;
                         teamColor2 = savedColorData.c2.Value;
 
-                        Log.write($">>> ADD_ARMOR_MESHES: ✓ REPLACED colors: c1={teamColor1}, c2={teamColor2}");
+                        if (PocColorMod.doLog) Log.write($">>> ADD_ARMOR_MESHES: ✓ REPLACED colors: c1={teamColor1}, c2={teamColor2}");
                     }
                 }
                 catch (Exception e)
@@ -1934,14 +1934,14 @@ namespace PocColor
                         // CharacterObjectStringId is a fluent METHOD (the property is CharacterObjectStringIdData)
                         data.CharacterObjectStringId(charname);
 
-                        Log.write($">>> AGENT_VISUALS_CREATE: PartyIcon detected, charname=[{charname}]");
+                        if (PocColorMod.doLog) Log.write($">>> AGENT_VISUALS_CREATE: PartyIcon detected, charname=[{charname}]");
 
                         // CRITICAL FIX: Apply colors to PartyIcon (for campaign map display)
                         if (savedColorData != null && savedColorData.c1.HasValue && savedColorData.c2.HasValue)
                         {
                             data.ClothColor1(savedColorData.c1.Value);
                             data.ClothColor2(savedColorData.c2.Value);
-                            Log.write($">>> AGENT_VISUALS_CREATE: Applied savedColorData c1:{savedColorData.c1.Value} c2:{savedColorData.c2.Value}");
+                            if (PocColorMod.doLog) Log.write($">>> AGENT_VISUALS_CREATE: Applied savedColorData c1:{savedColorData.c1.Value} c2:{savedColorData.c2.Value}");
                         }
                         else
                         {
@@ -1973,7 +1973,7 @@ namespace PocColor
 
                                     color1 = BannerManager.GetColor(colorId);
                                     color2 = BannerManager.GetColor(colorId2);
-                                    Log.write($">>> AGENT_VISUALS_CREATE: Extracted from banner c1:{color1} c2:{color2}");
+                                    if (PocColorMod.doLog) Log.write($">>> AGENT_VISUALS_CREATE: Extracted from banner c1:{color1} c2:{color2}");
                                 }
                                 else
                                 {
@@ -1981,7 +1981,7 @@ namespace PocColor
                                     var clan = character.HeroObject?.Clan;
                                     color1 = clan?.Color ?? BannerManager.GetColor(40);
                                     color2 = clan?.Color2 ?? BannerManager.GetColor(50);
-                                    Log.write($">>> AGENT_VISUALS_CREATE: Using clan colors c1:{color1} c2:{color2}");
+                                    if (PocColorMod.doLog) Log.write($">>> AGENT_VISUALS_CREATE: Using clan colors c1:{color1} c2:{color2}");
                                 }
 
                                 data.ClothColor1(color1);
@@ -1997,7 +1997,7 @@ namespace PocColor
                         {
                             // FIXED: Banner is a method, not a property
                             data.Banner(new Banner(savedColorData.newshield));
-                            Log.write($">>> AGENT_VISUALS_CREATE: Set banner from savedColorData");
+                            if (PocColorMod.doLog) Log.write($">>> AGENT_VISUALS_CREATE: Set banner from savedColorData");
                         }
 
                         // FIX: Limpiar para no contaminar siguiente PartyIcon
@@ -2028,12 +2028,12 @@ namespace PocColor
                     // USAR SAVEDCOLORDATA GLOBAL (es más simple y funciona)
                     if (savedColorData != null && savedColorData.c1.HasValue && savedColorData.c2.HasValue)
                     {
-                        Log.write($">>> REFRESH: Applying savedColorData: c1={savedColorData.c1.Value}, c2={savedColorData.c2.Value}");
+                        if (PocColorMod.doLog) Log.write($">>> REFRESH: Applying savedColorData: c1={savedColorData.c1.Value}, c2={savedColorData.c2.Value}");
 
                         data.ClothColor1(savedColorData.c1.Value);
                         data.ClothColor2(savedColorData.c2.Value);
 
-                        Log.write($">>> REFRESH: ✓ Colors updated in AgentVisualsData");
+                        if (PocColorMod.doLog) Log.write($">>> REFRESH: ✓ Colors updated in AgentVisualsData");
                     }
 
                     // FIX: Limpiar para no contaminar siguiente agente
@@ -2196,7 +2196,7 @@ namespace PocColor
                             // Colors from config
                             color1 = config.Item2.Value;
                             color2 = config.Item3.Value;
-                            Log.write($">>> CONVERSATION [{character.Name}]: config colors c1:{color1} c2:{color2}");
+                            if (PocColorMod.doLog) Log.write($">>> CONVERSATION [{character.Name}]: config colors c1:{color1} c2:{color2}");
                         }
                         else if (banner != null && banner.BannerDataList?.Count > 0)
                         {
@@ -2211,14 +2211,14 @@ namespace PocColor
 
                             color1 = BannerManager.GetColor(colorId);
                             color2 = BannerManager.GetColor(colorId2);
-                            Log.write($">>> CONVERSATION [{character.Name}]: banner colors c1:{color1} c2:{color2}");
+                            if (PocColorMod.doLog) Log.write($">>> CONVERSATION [{character.Name}]: banner colors c1:{color1} c2:{color2}");
                         }
                         else
                         {
                             // FALLBACK 2: Culture colors
                             color1 = character.Culture?.Color ?? BannerManager.GetColor(40);
                             color2 = character.Culture?.Color2 ?? BannerManager.GetColor(50);
-                            Log.write($">>> CONVERSATION [{character.Name}]: culture colors c1:{color1} c2:{color2}");
+                            if (PocColorMod.doLog) Log.write($">>> CONVERSATION [{character.Name}]: culture colors c1:{color1} c2:{color2}");
                         }
 
                         // ALWAYS apply colors (guaranteed non-grey)
@@ -2443,7 +2443,7 @@ namespace PocColor
                     // ✅ FIX: Si no hay config, dejar que el juego use el banner vanilla
                     if (!hasAnyConfig)
                     {
-                        Log.write($">>> PartyBanner: No config for [{partyName}] - using vanilla banner");
+                        if (PocColorMod.doLog) Log.write($">>> PartyBanner: No config for [{partyName}] - using vanilla banner");
                         return true; // Dejar que el juego maneje el banner completamente
                     }
 
