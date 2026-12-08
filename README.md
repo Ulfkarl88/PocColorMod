@@ -6,6 +6,7 @@ A Mount & Blade II: Bannerlord mod that changes the clothing colors, banners and
 
 - **[purpulez](https://www.nexusmods.com/profile/purpulez?gameId=3174)**: original author of POC Color Mod ([original mod page](https://www.nexusmods.com/mountandblade2bannerlord/mods/792)). All credit for the original design and code goes to them.
 - **[Ulfkarl](https://www.nexusmods.com/profile/Ulfkarl?gameId=3174)**: updated the mod for current Bannerlord versions and maintains it, with permission from purpulez.
+- Banner copy/paste in the banner editor (Ctrl+C / Ctrl+V) is inspired by **gooboon**'s [BannerPaste](https://www.nexusmods.com/mountandblade2bannerlord/mods/1003). The implementation in this mod is its own.
 
 Download the updated mod on Nexus: https://www.nexusmods.com/mountandblade2bannerlord/mods/9778
 

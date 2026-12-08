@@ -2962,7 +2962,52 @@ namespace PocColor
             }
         }
 
+        // Banner editor: Ctrl+V pastes a banner code from the clipboard, Ctrl+C copies the current one.
+        // Idea from BannerPaste by gooboon. Cancel still restores the original banner (vanilla keeps its code),
+        // and Done saves the pasted banner through the existing OnDone patch.
+        [HarmonyPatch(typeof(BannerEditorView), "OnTick")]
+        internal class PocColorModBannerCopyPaste
+        {
+            public static void Postfix(BannerEditorView __instance)
+            {
+                try
+                {
+                    if (__instance?.DataSource?.BannerVM == null)
+                        return;
 
+                    bool ctrl = TaleWorlds.InputSystem.Input.IsKeyDown(TaleWorlds.InputSystem.InputKey.LeftControl)
+                             || TaleWorlds.InputSystem.Input.IsKeyDown(TaleWorlds.InputSystem.InputKey.RightControl);
+                    if (!ctrl)
+                        return;
+
+                    if (TaleWorlds.InputSystem.Input.IsKeyPressed(TaleWorlds.InputSystem.InputKey.V))
+                    {
+                        string code = TaleWorlds.InputSystem.Input.GetClipboardText()?.Trim();
+                        // At least 2 layers (background + icon): the editor reads layer 1
+                        if (!Banner.IsValidBannerCode(code) || code.Split('.').Length < 20)
+                        {
+                            InformationManager.DisplayMessage(new InformationMessage("Invalid banner code", Colors.Red));
+                            return;
+                        }
+                        // The setter deserializes into the edited banner and notifies the UI
+                        __instance.DataSource.BannerVM.BannerCode = code;
+                        Traverse.Create(__instance).Method("RefreshShieldAndCharacter").GetValue();
+                        InformationManager.DisplayMessage(new InformationMessage("Banner pasted", Colors.Green));
+                        Log.write(">>> Banner pasted in banner editor");
+                    }
+                    else if (TaleWorlds.InputSystem.Input.IsKeyPressed(TaleWorlds.InputSystem.InputKey.C))
+                    {
+                        TaleWorlds.InputSystem.Input.SetClipboardText(__instance.DataSource.BannerVM.Banner.Serialize());
+                        InformationManager.DisplayMessage(new InformationMessage("Banner copied", Colors.Green));
+                    }
+                }
+                catch (Exception e)
+                {
+                    InformationManager.DisplayMessage(new InformationMessage("Error copying/pasting banner code", Colors.Red));
+                    Log.write($"Error in BannerCopyPaste: {e.Message}");
+                }
+            }
+        }
 
         [HarmonyPatch(typeof(Banner), "Serialize")]
         internal class PocColorModFixBannerSerialize
